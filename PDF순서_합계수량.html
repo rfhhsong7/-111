@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF 품번 순서 합계수량</title>
+<style>
+body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;margin:24px;color:#222}
+h1{font-size:20px;margin:0 0 6px} .sum{margin:0 0 14px;color:#555;font-size:14px}
+input{padding:6px 10px;font-size:14px;width:220px;margin-bottom:10px}
+label{font-size:14px;margin-left:12px}
+table{border-collapse:collapse;font-size:14px}
+th,td{border:1px solid #ccc;padding:4px 10px;text-align:right}
+th{background:#305496;color:#fff;position:sticky;top:0}
+td.p{text-align:left;font-family:Consolas,monospace}
+tr.diff td{background:#fce4d6}
+tfoot td{font-weight:bold;background:#f2f2f2}
+@media print{input,label{display:none} th{position:static}}
+</style></head><body>
+<h1>PDF 품번 순서 · EXPORT1 합계수량</h1>
+<p class="sum">품번 174개 · PDF 생산수량 50,768 · EXPORT1 합계수량 50,709 · 차이 -59 · 수량이 다른 품번 9개(붉은색)</p>
+<input id="q" placeholder="품번 검색" oninput="flt()"><label><input type="checkbox" id="d" onchange="flt()" style="width:auto"> 차이 있는 품번만</label>
+<table><thead><tr><th>No</th><th>품번</th><th>PDF 생산수량</th><th>EXPORT1 합계수량</th><th>차이</th></tr></thead>
+<tbody id="b">
+<tr><td>1</td><td class=p>2476023X</td><td>2,055</td><td>2,055</td><td></td></tr>
+<tr><td>2</td><td class=p>2264357X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>3</td><td class=p>2466291X</td><td>2,990</td><td>2,990</td><td></td></tr>
+<tr><td>4</td><td class=p>2635886X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>5</td><td class=p>2635864X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>6</td><td class=p>3357040</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>7</td><td class=p>3357038</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>8</td><td class=p>3357042</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>9</td><td class=p>3357044</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>10</td><td class=p>2032878XF</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>11</td><td class=p>2032936XF</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>12</td><td class=p>2032860XE</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>13</td><td class=p>2340393X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>14</td><td class=p>2340405X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>15</td><td class=p>2146407XF</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>16</td><td class=p>2146408XF</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>17</td><td class=p>2143697XE</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>18</td><td class=p>2077641XB</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>19</td><td class=p>2080026XB</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>20</td><td class=p>2377051XB</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>21</td><td class=p>2369895XE</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>22</td><td class=p>2433769XB</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>23</td><td class=p>3739101</td><td>3,073</td><td>3,073</td><td></td></tr>
+<tr><td>24</td><td class=p>3739102</td><td>47</td><td>47</td><td></td></tr>
+<tr><td>25</td><td class=p>3739103</td><td>1,581</td><td>1,581</td><td></td></tr>
+<tr><td>26</td><td class=p>3739104</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>27</td><td class=p>3739105</td><td>2,577</td><td>2,577</td><td></td></tr>
+<tr><td>28</td><td class=p>3739106</td><td>74</td><td>74</td><td></td></tr>
+<tr><td>29</td><td class=p>3739107</td><td>40</td><td>40</td><td></td></tr>
+<tr class=diff><td>30</td><td class=p>5598970</td><td>2,650</td><td>2,667</td><td>17</td></tr>
+<tr><td>31</td><td class=p>5428657</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>32</td><td class=p>5428658</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>33</td><td class=p>1056435X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>34</td><td class=p>1117816X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>35</td><td class=p>1060545X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>36</td><td class=p>1060554X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>37</td><td class=p>1160846X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>38</td><td class=p>1160847X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>39</td><td class=p>1056473X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>40</td><td class=p>1056561X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>41</td><td class=p>1117818X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>42</td><td class=p>1147619X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>43</td><td class=p>1160874X</td><td>0</td><td>0</td><td></td></tr>
+<tr class=diff><td>44</td><td class=p>1093899X</td><td>0</td><td>4</td><td>4</td></tr>
+<tr><td>45</td><td class=p>1021166X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>46</td><td class=p>1144730X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>47</td><td class=p>2370140x</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>48</td><td class=p>2029753X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>49</td><td class=p>2029754X</td><td>0</td><td>0</td><td></td></tr>
+<tr class=diff><td>50</td><td class=p>2029755X</td><td>4</td><td>0</td><td>-4</td></tr>
+<tr class=diff><td>51</td><td class=p>2029756X</td><td>0</td><td>4</td><td>4</td></tr>
+<tr><td>52</td><td class=p>2029757X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>53</td><td class=p>2360965X</td><td>75</td><td>75</td><td></td></tr>
+<tr><td>54</td><td class=p>2361007X</td><td>2,430</td><td>2,430</td><td></td></tr>
+<tr><td>55</td><td class=p>2254419X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>56</td><td class=p>3068365</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>57</td><td class=p>2462896X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>58</td><td class=p>3429386</td><td>15</td><td>15</td><td></td></tr>
+<tr><td>59</td><td class=p>2450128x</td><td>7</td><td>7</td><td></td></tr>
+<tr><td>60</td><td class=p>3628925</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>61</td><td class=p>4027827</td><td>1,401</td><td>1,401</td><td></td></tr>
+<tr><td>62</td><td class=p>2019532X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>63</td><td class=p>2019534X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>64</td><td class=p>2019535X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>65</td><td class=p>2296063X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>66</td><td class=p>2296066X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>67</td><td class=p>2296070X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>68</td><td class=p>2019527X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>69</td><td class=p>2019533X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>70</td><td class=p>2019529X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>71</td><td class=p>2145628X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>72</td><td class=p>2145633X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>73</td><td class=p>2077642X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>74</td><td class=p>2370140X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>75</td><td class=p>2080025X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>76</td><td class=p>2369897X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>77</td><td class=p>2429941X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>78</td><td class=p>3357056</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>79</td><td class=p>3357057</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>80</td><td class=p>3357066</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>81</td><td class=p>3357070</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>82</td><td class=p>3725555</td><td>2,501</td><td>2,501</td><td></td></tr>
+<tr><td>83</td><td class=p>3725556</td><td>114</td><td>114</td><td></td></tr>
+<tr><td>84</td><td class=p>3725650</td><td>40</td><td>40</td><td></td></tr>
+<tr class=diff><td>85</td><td class=p>3726046</td><td>1,323</td><td>1,320</td><td>-3</td></tr>
+<tr><td>86</td><td class=p>3726080</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>87</td><td class=p>3726126</td><td>20</td><td>20</td><td></td></tr>
+<tr><td>88</td><td class=p>3726127</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>89</td><td class=p>3726190</td><td>20</td><td>20</td><td></td></tr>
+<tr><td>90</td><td class=p>3726192</td><td>38</td><td>38</td><td></td></tr>
+<tr><td>91</td><td class=p>3726239</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>92</td><td class=p>3964594</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>93</td><td class=p>3964596</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>94</td><td class=p>4009659</td><td>436</td><td>436</td><td></td></tr>
+<tr><td>95</td><td class=p>4169141</td><td>7</td><td>7</td><td></td></tr>
+<tr><td>96</td><td class=p>4009651</td><td>369</td><td>369</td><td></td></tr>
+<tr><td>97</td><td class=p>4195775</td><td>1,080</td><td>1,080</td><td></td></tr>
+<tr><td>98</td><td class=p>4195780</td><td>1,142</td><td>1,142</td><td></td></tr>
+<tr class=diff><td>99</td><td class=p>5972408</td><td>80</td><td>0</td><td>-80</td></tr>
+<tr><td>100</td><td class=p>5972406</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>101</td><td class=p>1021239X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>102</td><td class=p>5789750</td><td>15</td><td>15</td><td></td></tr>
+<tr><td>103</td><td class=p>1117813X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>104</td><td class=p>3794656</td><td>64</td><td>64</td><td></td></tr>
+<tr><td>105</td><td class=p>1021242X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>106</td><td class=p>1021241X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>107</td><td class=p>3794657</td><td>5</td><td>5</td><td></td></tr>
+<tr><td>108</td><td class=p>1140612X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>109</td><td class=p>1140615X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>110</td><td class=p>1140610X</td><td>5</td><td>5</td><td></td></tr>
+<tr><td>111</td><td class=p>1158599X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>112</td><td class=p>1140611X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>113</td><td class=p>1140614X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>114</td><td class=p>1155664X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>115</td><td class=p>1140613X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>116</td><td class=p>1153553X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>117</td><td class=p>1108627X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>118</td><td class=p>1262483X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>119</td><td class=p>1153971X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>120</td><td class=p>1242749X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>121</td><td class=p>1599628X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>122</td><td class=p>1599627X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>123</td><td class=p>1892980X</td><td>2,155</td><td>2,155</td><td></td></tr>
+<tr><td>124</td><td class=p>1895150X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>125</td><td class=p>1895194XB</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>126</td><td class=p>1893107X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>127</td><td class=p>2031452X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>128</td><td class=p>3794681</td><td>44</td><td>44</td><td></td></tr>
+<tr><td>129</td><td class=p>2031453X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>130</td><td class=p>2029747X</td><td>3</td><td>3</td><td></td></tr>
+<tr><td>131</td><td class=p>2029750X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>132</td><td class=p>2029751X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>133</td><td class=p>2029749X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>134</td><td class=p>1021239X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>135</td><td class=p>1021241XB</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>136</td><td class=p>1117813XA</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>137</td><td class=p>2653020X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>138</td><td class=p>3163882</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>139</td><td class=p>4061084DN1</td><td>250</td><td>250</td><td></td></tr>
+<tr><td>140</td><td class=p>4061210DN2</td><td>3,744</td><td>3,744</td><td></td></tr>
+<tr><td>141</td><td class=p>3354407</td><td>750</td><td>750</td><td></td></tr>
+<tr><td>142</td><td class=p>3907596</td><td>1,996</td><td>1,996</td><td></td></tr>
+<tr><td>143</td><td class=p>3907601</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>144</td><td class=p>3907604</td><td>250</td><td>250</td><td></td></tr>
+<tr><td>145</td><td class=p>3907605</td><td>4,432</td><td>4,432</td><td></td></tr>
+<tr><td>146</td><td class=p>3907609</td><td>250</td><td>250</td><td></td></tr>
+<tr><td>147</td><td class=p>5848693</td><td>1,280</td><td>1,280</td><td></td></tr>
+<tr><td>148</td><td class=p>5372769</td><td>55</td><td>55</td><td></td></tr>
+<tr><td>149</td><td class=p>5372770</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>150</td><td class=p>5372765</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>151</td><td class=p>5372766</td><td>0</td><td>0</td><td></td></tr>
+<tr class=diff><td>152</td><td class=p>2393219X</td><td>218</td><td>215</td><td>-3</td></tr>
+<tr><td>153</td><td class=p>2254515X</td><td>604</td><td>604</td><td></td></tr>
+<tr><td>154</td><td class=p>4329470</td><td>180</td><td>180</td><td></td></tr>
+<tr><td>155</td><td class=p>2257362X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>156</td><td class=p>3174163</td><td>0</td><td>0</td><td></td></tr>
+<tr class=diff><td>157</td><td class=p>3613519</td><td>265</td><td>270</td><td>5</td></tr>
+<tr><td>158</td><td class=p>5563796</td><td>790</td><td>790</td><td></td></tr>
+<tr><td>159</td><td class=p>3372764</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>160</td><td class=p>3284331</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>161</td><td class=p>3284326</td><td>239</td><td>239</td><td></td></tr>
+<tr><td>162</td><td class=p>2635857X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>163</td><td class=p>2635865X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>164</td><td class=p>2466303X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>165</td><td class=p>2635887X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>166</td><td class=p>2636766X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>167</td><td class=p>2636781X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>168</td><td class=p>2636786X</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>169</td><td class=p>4129368</td><td>600</td><td>600</td><td></td></tr>
+<tr class=diff><td>170</td><td class=p>4055694</td><td>1,975</td><td>1,976</td><td>1</td></tr>
+<tr><td>171</td><td class=p>5310973</td><td>60</td><td>60</td><td></td></tr>
+<tr><td>172</td><td class=p>5285175</td><td>2,650</td><td>2,650</td><td></td></tr>
+<tr><td>173</td><td class=p>3211851</td><td>900</td><td>900</td><td></td></tr>
+<tr><td>174</td><td class=p>3211852</td><td>800</td><td>800</td><td></td></tr>
+</tbody>
+<tfoot><tr><td></td><td class="p">합계</td><td>50,768</td><td>50,709</td><td>-59</td></tr></tfoot></table>
+<script>
+function flt(){const q=document.getElementById('q').value.trim().toUpperCase(),d=document.getElementById('d').checked;
+for(const tr of document.getElementById('b').rows){const ok=tr.cells[1].textContent.toUpperCase().includes(q)&&(!d||tr.classList.contains('diff'));tr.style.display=ok?'':'none'}}
+</script></body></html>
