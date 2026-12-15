@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>작업표준서 OP10 락심 및 플랜지업</title>
+<meta name="claude:search" content="An editable work instruction sheet (작업표준서) for a production operation, laid out like a printed A4 landscape factory form. Every text cell can be clicked and edited, photos can be replaced from files, and description items can be added or removed. Looks like a gray-and-red bordered shop-floor document with header info, step descriptions, quality key points and OK/NOK photo criteria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d9dbdf,#1b1c1f);--ink:light-dark(#1a1a1a,#ececec);--red:#c8102e;--navy:#1f3a93;--gray:#8c8c8c;--lg:#ecebea;--line:#7a7a7a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:light-dark(#fff,#26272b);border-bottom:1px solid light-dark(#c9cbd0,#3a3b40)}
+.bar h1{font-size:16px;margin:0 auto 0 0;font-weight:800}
+.bar button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid light-dark(#b8bac0,#4a4b52);background:light-dark(#f6f6f7,#303137);color:inherit;cursor:pointer}
+.bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bar button:focus-visible,.ph:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+#msg{font-size:13px;opacity:.75}
+.wrap{overflow-x:auto;padding:20px 16px 40px}
+.sheet{width:1180px;margin:0 auto;background:#fff;color:#111;padding:22px 26px 14px;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+td{border:1px solid var(--line);text-align:center;vertical-align:middle;padding:2px 4px;font-weight:700;font-size:11px;overflow-wrap:anywhere}
+.hd{border:2px solid #333}
+.lg{background:var(--lg)}
+.sm td,.sm{font-size:9px}
+.t{font-size:22px;color:var(--red);font-weight:800;letter-spacing:.5px}
+.logo{font-size:12px;color:#888;font-weight:500}
+.logo img{max-width:100%;max-height:40px;display:block;margin:auto}
+.r{color:var(--red)}.n{color:var(--navy)}
+.sym{font-size:16px;line-height:1}
+.band{height:5px;margin-top:2px;background:linear-gradient(90deg,var(--red) 0 7.8%,var(--navy) 7.8%)}
+.body{display:grid;grid-template-columns:56px 210px 360px 1fr;grid-template-rows:auto auto auto auto;border:2px solid #333;margin-top:14px}
+.body>div{border:1px solid var(--line)}
+.gh{background:var(--gray);color:#fff;font-weight:700;font-size:15px;text-align:center;padding:3px}
+.no,.op{grid-row:2/5;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800}
+.no{font-size:15px}.op{font-size:19px;line-height:1.35;white-space:pre-line}
+.list>div{border-bottom:1px solid #ddd;padding:8px 34px 8px 6px;min-height:46px;font-size:13px;position:relative}
+.safe{color:var(--red);font-size:13px;padding:8px 6px}
+.react{background:var(--red);color:#fff;font-weight:700;text-align:center;font-size:15px;padding:3px}
+.rtext{font-size:13px;padding:6px;white-space:pre-line}
+.ill{padding:14px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:start}
+.ppe{grid-column:1/3}
+.crit{padding:16px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 26px;align-content:space-around}
+.ph{position:relative;background:#f1f1f1;border:0;padding:0;display:block;width:100%}
+.ph img{display:block;width:100%;height:auto}
+.ok{outline:4px solid #6aa84f;outline-offset:-2px}.nok{outline:4px solid var(--red);outline-offset:-2px}
+.nc{margin-top:-2px;border:2px solid #333;border-top:1px solid var(--line);color:var(--red);font-weight:700;font-size:11px;padding:3px 6px}
+.foot{display:grid;grid-template-columns:1fr auto 1fr;font-size:10px;color:#666;margin-top:16px;align-items:end}
+.foot>:last-child{text-align:right}
+.del,.add{display:none}
+.edit .del{display:block;position:absolute;right:4px;top:6px;border:0;background:#eee;border-radius:4px;width:24px;height:24px;cursor:pointer;color:#a00;font-weight:700}
+.edit .add{display:block;width:100%;border:1px dashed #9aa;background:#f7f9fc;color:var(--navy);font:inherit;font-size:13px;padding:6px;cursor:pointer}
+.edit [contenteditable]:hover{background:#fff8d6}
+.edit [contenteditable]:focus{outline:2px solid #f5a623;background:#fffbe8}
+.edit .ph{cursor:pointer}
+.edit .ph:hover::after{content:"사진 바꾸기";position:absolute;inset:auto 0 0;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:4px;text-align:center}
+dialog{border:0;border-radius:10px;padding:20px;max-width:340px;font:inherit}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog div{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+dialog button{font:inherit;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid #bbb;background:#f4f4f4;cursor:pointer}
+dialog .go{background:var(--red);color:#fff;border-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>작업표준서 편집기</h1>
+  <span id="msg">셀을 눌러 바로 수정하세요 · 사진을 누르면 교체</span>
+  <button id="ed" class="on" aria-pressed="true">편집 모드</button>
+  <button id="cp">텍스트 복사</button>
+  <button id="rs">초기화</button>
+</div>
+<div class="wrap">
+<div class="sheet edit" id="sheet">
+<table class="hd">
+<colgroup><col style="width:3.6%"><col style="width:4.2%"><col style="width:4.5%"><col style="width:6.6%"><col style="width:4.2%"><col style="width:4.2%"><col style="width:8.7%"><col style="width:6.3%"><col style="width:2.4%"><col style="width:9.6%"><col style="width:2.1%"><col style="width:7.2%"><col style="width:7.2%"><col style="width:7.2%"><col style="width:7.2%"><col style="width:7.5%"><col style="width:7.3%"></colgroup>
+<tr style="height:42px">
+  <td colspan="2" class="logo"><button class="ph" data-ph="logo" style="background:none;min-height:36px" aria-label="로고 넣기"><span>로고 (클릭)</span></button></td>
+  <td colspan="5" class="t" contenteditable>WORK INSTRUCTION</td>
+  <td class="lg">Plant</td>
+  <td colspan="3" contenteditable>FCM Yeong-Cheon</td>
+  <td class="lg">Control Plan Ref.</td>
+  <td contenteditable>YCH-F-CP-CTR<br>RESO-07</td>
+  <td class="lg">Issue Date</td>
+  <td contenteditable>2026-12-12</td>
+  <td class="lg">Document N°<br>+ Issue Rev.</td>
+  <td contenteditable>CTR RESO_OK 1st<br>Part_WI_07</td>
+</tr>
+<tr class="sm">
+  <td colspan="2" rowspan="3" class="lg" style="font-size:11px">Part Number</td>
+  <td colspan="2" rowspan="3" style="font-size:12px" contenteditable>4061210DN2 외</td>
+  <td colspan="2" rowspan="3" class="lg" style="font-size:11px">Description</td>
+  <td rowspan="3" style="font-size:12px" contenteditable>CTR Resonator</td>
+  <td rowspan="3" class="lg" style="font-size:11px">Process</td>
+  <td colspan="3" rowspan="3" style="font-size:12px" contenteditable>OK 1st Part 표준(OP10)</td>
+  <td class="lg">Created by</td><td contenteditable>SV/GL</td>
+  <td class="lg">Approved by</td><td contenteditable>Q- Representative</td><td contenteditable>HSE Representative</td><td contenteditable>UAP Manager</td>
+</tr>
+<tr class="sm"><td class="lg">Name</td><td contenteditable>송형호</td><td class="lg">Name</td><td contenteditable>조문선</td><td contenteditable>박광선</td><td contenteditable>조원익</td></tr>
+<tr class="sm" style="height:22px"><td class="lg">Signature</td><td contenteditable></td><td class="lg">Signature</td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+<tr style="height:34px">
+  <td colspan="2">Critical</td>
+  <td class="r sym">▽</td>
+  <td colspan="2" style="font-size:9px">Significant/<br>Critical To Customer</td>
+  <td class="r" style="font-size:14px">CTC</td>
+  <td class="n" style="font-size:10px">KEY POINT SYMBOLS</td>
+  <td colspan="2">HSE/Ergo <span class="sym" style="color:#e00">✚</span></td>
+  <td style="font-size:10px">Standard Q-requirement <span class="sym" style="color:#2e9e3e">◆</span></td>
+  <td colspan="2">Efficiency <span class="sym" style="color:#3a6fd8">●</span></td>
+  <td class="n" style="font-size:10px">QUALITY CHECK</td>
+  <td>Manual ✋</td><td>Tool 🔧</td><td>Visual 👁</td><td>Hearing 👂</td>
+</tr>
+</table>
+<div class="band"></div>
+
+<div class="body">
+  <div class="gh">N°</div><div class="gh">Operation</div><div class="gh">Description</div><div class="gh">illustration</div>
+  <div class="no" contenteditable>10</div>
+  <div class="op" contenteditable>OP10
+락심및 플랜지업</div>
+  <div>
+    <div class="list" id="desc"></div>
+    <button class="add" data-add="desc">+ 항목 추가</button>
+    <div class="safe" contenteditable>※ 필요 안전 보호구 :<br>&nbsp;&nbsp;안전화, 보안경, 귀마개, 안전장갑, 앞치마, 토시</div>
+  </div>
+  <div class="ill">
+    <button class="ph" data-ph="p1"><img src="img/p1.jpg" alt="사진 1"></button>
+    <button class="ph" data-ph="p2"><img src="img/p2.jpg" alt="사진 2"></button>
+    <button class="ph" data-ph="p3"><img src="img/p3.jpg" alt="사진 3"></button>
+    <button class="ph" data-ph="p4"><img src="img/p4.jpg" alt="사진 4"></button>
+    <button class="ph ppe" data-ph="ppe"><img src="img/ppe.jpg" alt="안전 보호구"></button>
+  </div>
+  <div class="gh" style="grid-column:3">Quality Key point</div>
+  <div class="gh">Criteria: Limit <span style="color:#8be36a">OK</span> / <span style="color:#ff5a74">NOK</span></div>
+  <div style="grid-column:3">
+    <div class="list" id="qkp"></div>
+    <button class="add" data-add="qkp">+ 항목 추가</button>
+    <div class="react">Reaction rules if NOK</div>
+    <div class="rtext" contenteditable>1. 작업자는 GL를 호출한다
+2. GL는 아래 항목을 점검한다
+1) 플랜지업 외관, 케리스 락심상태, 각인 오사양  확인
+2) 갤리더 조치가 안되면 안돈을 발동하여 문제 해결 부서 호출
+3) 불량발생시 FAST및 KATA QRCI 준수</div>
+  </div>
+  <div class="crit">
+    <button class="ph ok" data-ph="p5"><img src="img/p5.jpg" alt="5 OK"></button>
+    <button class="ph ok" data-ph="p6"><img src="img/p6.jpg" alt="6 OK"></button>
+    <button class="ph ok" data-ph="p7"><img src="img/p7.jpg" alt="7 OK"></button>
+    <button class="ph nok" data-ph="p5-1"><img src="img/p5-1.jpg" alt="5-1 NOK"></button>
+    <button class="ph nok" data-ph="p6-1"><img src="img/p6-1.jpg" alt="6-1 NOK"></button>
+    <button class="ph nok" data-ph="p7-1"><img src="img/p7-1.jpg" alt="7-1 NOK"></button>
+  </div>
+</div>
+<div class="nc" contenteditable>NONCONFORMITY PIECES: REFER TO RULES OF NONCONFORMITY (FLOW, STOP@DEFECT OR OTHER GENERIC/SPECIFIC RULES)</div>
+<div class="foot">
+  <div contenteditable>Property of ________<br>Please check that you have the latest version of this document.</div>
+  <div contenteditable>Page 1 de 2</div>
+  <div contenteditable>FAU-F-PSG-0241<br>Issue 07-09/ 20</div>
+</div>
+</div>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+<dialog id="dlg"><p>편집한 내용을 모두 지우고 처음 상태로 되돌릴까요?</p><div><button id="no">취소</button><button id="yes" class="go">초기화</button></div></dialog>
+
+<script>
+{
+const KEY='wi-op10-v1';
+const DEF={desc:["1. 에어압력을 확인한다.","2. Automation #1 수동모드 전환, 도어 Open 및 Loto 실시. PI태그 부착.","3. 락심 유압펌프의 압력을 확인한다.","4. 플랜지업 유압 압력을 확인한다."],
+qkp:["5. 플랜지업후 외관 상태를 확인한다.","6. 케이스 락심 상태 확인한다.","7. 각인 오사양 없을 것 (KPC-01)"]};
+const sheet=document.getElementById('sheet'),msg=document.getElementById('msg');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const item=t=>`<div contenteditable>${esc(t)}</div><button class="del" aria-label="항목 삭제">×</button>`;
+const fill=(id,arr)=>{document.getElementById(id).innerHTML=arr.map(t=>`<div>${item(t)}</div>`).join('')};
+fill('desc',DEF.desc);fill('qkp',DEF.qkp);
+const ORIG=sheet.innerHTML;
+let t;
+function save(){clearTimeout(t);t=setTimeout(()=>{try{localStorage.setItem(KEY,sheet.innerHTML);msg.textContent='이 브라우저에 자동 저장됨 '+new Date().toLocaleTimeString('ko-KR')}catch(e){msg.textContent='저장 공간이 부족해 자동 저장하지 못했습니다 (사진 용량을 줄여 주세요)'}},400)}
+try{const s=localStorage.getItem(KEY);if(s)sheet.innerHTML=s}catch(e){}
+sheet.addEventListener('input',save);
+sheet.addEventListener('click',e=>{
+  const a=e.target.closest('.add');
+  if(a){const l=document.getElementById(a.dataset.add);const d=document.createElement('div');d.innerHTML=item((l.children.length+1)+'.\u00a0');l.append(d);const e=d.firstChild;e.focus();const r=document.createRange();r.selectNodeContents(e);r.collapse(false);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);save();return}
+  const d=e.target.closest('.del');if(d){d.parentElement.remove();save();return}
+  const p=e.target.closest('.ph');if(p&&sheet.classList.contains('edit')){cur=p;file.click()}
+});
+let cur=null;const file=document.getElementById('file');
+file.addEventListener('change',()=>{const f=file.files[0];if(!f||!cur)return;
+  const img=new Image();img.onload=()=>{const m=900,s=Math.min(1,m/img.width);const c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    cur.innerHTML=`<img src="${c.toDataURL('image/jpeg',.8)}" alt="">`;URL.revokeObjectURL(img.src);file.value='';save()};
+  img.src=URL.createObjectURL(f)});
+const ed=document.getElementById('ed');
+ed.addEventListener('click',()=>{const on=sheet.classList.toggle('edit');ed.classList.toggle('on',on);ed.setAttribute('aria-pressed',on);
+  sheet.querySelectorAll('[contenteditable]').forEach(x=>x.contentEditable=on?'true':'false');ed.textContent=on?'편집 모드':'보기 모드'});
+document.getElementById('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(sheet.innerText.replace(/×/g,'').replace(/\n{3,}/g,'\n\n'));msg.textContent='텍스트를 복사했습니다'}catch(e){msg.textContent='복사가 막혔습니다'}});
+const dlg=document.getElementById('dlg');
+document.getElementById('rs').addEventListener('click',()=>dlg.showModal());
+document.getElementById('no').addEventListener('click',()=>dlg.close());
+document.getElementById('yes').addEventListener('click',()=>{sheet.innerHTML=ORIG;try{localStorage.removeItem(KEY)}catch(e){}dlg.close();msg.textContent='처음 상태로 되돌렸습니다'});
+}
+</script>
+</body>
+</html>
